@@ -1,0 +1,29 @@
+{
+  "name": "flowgrid-recipes",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Recipes as FlowGrid Recipe Notation grids",
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "npm run lint && npm test",
+    "lint": "biome check . && markdownlint-cli2",
+    "format": "biome check --write .",
+    "test": "node --test --test-reporter=spec test/*.test.mjs"
+  },
+  "dependencies": {
+    "marked": "18.4.4",
+    "plantuml-flowgrid": "https://codeload.github.com/tedlozzo/plantuml-flowgrid/tar.gz/5ff55bc80e9379c96d95f298d735727852c8e831",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "jsqr": "1.4.0",
+    "markdownlint-cli2": "0.25.0",
+    "pngjs": "7.0.0"
+  }
+}

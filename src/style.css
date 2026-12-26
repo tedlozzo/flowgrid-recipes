@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1c1c1c, #ececec);
+  --back: light-dark(#ffffff, #171717);
+  --soft: light-dark(#f3f3f0, #262626);
+  --link: light-dark(#0b57a4, #8cc4ff);
+}
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem;
+  background: var(--back);
+  color: var(--text);
+  font:
+    1.0625rem / 1.6 system-ui,
+    sans-serif;
+}
+a {
+  color: var(--link);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+h1,
+h2 {
+  line-height: 1.25;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.grid {
+  background: #ffffff;
+}
+.draft {
+  padding: 0.75rem 1rem;
+  background: var(--soft);
+}
+.recipes {
+  padding: 0;
+  list-style: none;
+}
+.recipes li {
+  margin-block: 1rem;
+}
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--soft);
+  font-size: 0.875rem;
+}

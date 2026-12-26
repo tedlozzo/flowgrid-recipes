@@ -1,0 +1,15 @@
+name: Suggest a dish
+description: A dish that should get a grid
+labels: [dish]
+body:
+  - type: input
+    id: dish
+    attributes:
+      label: Dish
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: Posts or recipes that inspired you. Please do not paste their text or photos.

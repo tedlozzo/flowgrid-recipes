@@ -1,0 +1,14 @@
+name: Problem or idea for the site
+description: Something is wrong or could be better
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Done when
+      placeholder: "- [ ] "
