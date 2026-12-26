@@ -11,8 +11,8 @@ everything directly to its left.
 | Banana oat pancakes (draft) | [Source](recipes/banana-pancakes.puml), [SVG](recipes/banana-pancakes.svg), [PNG](recipes/banana-pancakes.png) |
 | Spaghetti Bolognese (draft) | [Source](recipes/bolognese.puml), [SVG](recipes/bolognese.svg), [PNG](recipes/bolognese.png) |
 
-A draft has not been cooked yet.
-[Try one and tell us](https://github.com/tedlozzo/flowgrid-recipes/issues/new?template=cooked.yml).
+A draft has not been checked against its original recipe yet.
+Have you cooked one? [Tell us how it went](https://github.com/tedlozzo/flowgrid-recipes/issues/new?template=cooked.yml).
 
 To cook for more people, open a source file in any PlantUML editor and change `$serves(4)` to
 `$serves(4, $for=6)`.
