@@ -5,23 +5,32 @@
 Recipes you can read at a glance. Ingredients are on the left, steps are to the right, and a step uses
 everything directly to its left.
 
-**[Open the site](https://tedlozzo.github.io/flowgrid-recipes/)**
+**[Open the recipe site](https://tedlozzo.github.io/flowgrid-recipes/)**
 
-The grids use FlowGrid Recipe Notation (FRN) and are drawn by
-[FlowGrid for PlantUML](https://github.com/tedlozzo/plantuml-flowgrid).
+![Spaghetti Bolognese as a grid](https://tedlozzo.github.io/flowgrid-recipes/bolognese/grid.svg)
 
-## How it works
+## Recipes
 
-Each recipe is one file in [`recipes/`](recipes). The build makes everything else from it:
-
-| File | For |
+| Recipe | Source |
 | --- | --- |
-| `index.html` | Readers and search engines. Published recipes include `schema.org/Recipe` data |
-| `grid.svg` | The grid on the page |
-| `grid.png` | Instagram and Substack: 1080 pixels wide, with the address and a QR code |
-| `recipe.puml` | PlantUML users and AI assistants |
-| `substack.md` | A post to paste into Substack, with a link to the full recipe |
-| `recipes.json`, `llms.txt` | Search tools and AI assistants |
+| [Baked feta pasta](https://tedlozzo.github.io/flowgrid-recipes/baked-feta-pasta/) (draft) | [File](recipes/baked-feta-pasta.md) |
+| [Banana oat pancakes](https://tedlozzo.github.io/flowgrid-recipes/banana-pancakes/) (draft) | [File](recipes/banana-pancakes.md) |
+| [Spaghetti Bolognese](https://tedlozzo.github.io/flowgrid-recipes/bolognese/) (draft) | [File](recipes/bolognese.md) |
+
+A draft has not been cooked yet. [Try one and tell us](https://github.com/tedlozzo/flowgrid-recipes/issues/new?template=cooked.yml).
+
+## The library
+
+The grids are drawn by **[FlowGrid for PlantUML](https://github.com/tedlozzo/plantuml-flowgrid)**. Use it to
+draw your own recipes, or any process that turns many inputs into one result:
+
+- [How to use it](https://github.com/tedlozzo/plantuml-flowgrid#use-it)
+- [Notation reference](https://github.com/tedlozzo/plantuml-flowgrid/blob/main/docs/notation.md)
+
+## Build the site
+
+Each recipe is one file in [`recipes/`](recipes). The build makes its page, grid images, FRN source and
+search data.
 
 ```sh
 npm ci
@@ -33,11 +42,10 @@ You need Node.js 22, a JDK (17 or newer) and [Graphviz](https://graphviz.org).
 
 ## Contribute
 
-Suggest a dish, cook a draft and report how it went, or improve the site. See
-[CONTRIBUTING.md](CONTRIBUTING.md). Plans are in the [roadmap](docs/roadmap.md).
+Suggest a dish, cook a draft or add a recipe. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 Code is under the [Apache License 2.0](LICENSE). The license for recipe texts and photos is
-[not decided yet](https://github.com/tedlozzo/flowgrid-recipes/labels/needs-decision). Until it is, ask
-before you republish them.
+[not decided yet](https://github.com/tedlozzo/flowgrid-recipes/issues/3). Until it is, ask before you
+republish them.

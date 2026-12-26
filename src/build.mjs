@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LIBRARY, renderFiles } from "plantuml-flowgrid/tools/plantuml.mjs";
-import { toFrn, toIndexEntry, toSubstack } from "./formats.mjs";
+import { toFrn, toIndexEntry } from "./formats.mjs";
 import { frnPage, homePage, llmsTxt, recipePage, sitemap } from "./pages.mjs";
 import { ROOT, readRecipes } from "./recipe.mjs";
 
@@ -31,7 +31,6 @@ async function renderGrids(recipes, out) {
         }
       }
     };
-    // 1080 pixels is the width that Instagram shows.
     await Promise.all([render("svg"), render("png", "scale 1080 width")]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -50,7 +49,6 @@ export async function build(recipes, out) {
     const frn = toFrn(recipe, SITE, LIBRARY_URL);
     write(`${slug}/recipe.puml`, frn);
     write(`${slug}/index.html`, recipePage(recipe, SITE, frn));
-    write(`${slug}/substack.md`, toSubstack(recipe, SITE));
     if (recipe.photo)
       copyFileSync(join(ROOT, "photos", recipe.photo), join(out, slug, recipe.photo));
   }

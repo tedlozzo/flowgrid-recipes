@@ -8,7 +8,7 @@ prepMinutes: 10
 cookMinutes: 30
 category: Main course
 cuisine: Mediterranean
-keywords: [pasta, vegetarian, one dish, popular on Instagram]
+keywords: [pasta, vegetarian, one dish]
 tools: [oven, baking dish, large pot]
 prep: ["Heat oven to 200°C (400°F)"]
 ingredients:

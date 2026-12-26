@@ -13,6 +13,9 @@
    date) and `photo` (a real photo of that dish, in `photos/`).
 5. Do not use AI-generated pictures as photos of the dish.
 
+To publish a cooked draft, correct it, add the photo, and set `photo`, `cooked: YYYY-MM-DD` and
+`status: published`. The site updates after the merge.
+
 Copy an existing file in [`recipes/`](recipes) to start. `npm test` explains anything that is missing.
 
 ## Review

@@ -9,7 +9,7 @@ import { PNG } from "pngjs";
 import { build, SITE } from "../src/build.mjs";
 import { toJsonLd } from "../src/formats.mjs";
 import { recipePage } from "../src/pages.mjs";
-import { ingredientText, readRecipes } from "../src/recipe.mjs";
+import { ingredientText, ROOT, readRecipes } from "../src/recipe.mjs";
 
 const recipes = readRecipes();
 const out = mkdtempSync(join(tmpdir(), "flowgrid-site-"));
@@ -40,7 +40,7 @@ describe("site", { concurrency: true }, () => {
     }
   });
 
-  test("the image for social networks is 1080 wide and its QR code opens the recipe", () => {
+  test("the shareable image is 1080 wide and its QR code opens the recipe", () => {
     for (const { slug } of recipes) {
       const { data, width, height } = PNG.sync.read(readFileSync(join(out, slug, "grid.png")));
       assert.ok(Math.abs(width - 1080) <= 2, `${slug} is ${width} wide`);
@@ -87,9 +87,10 @@ describe("site", { concurrency: true }, () => {
     }
   });
 
-  test("Substack posts link to the full recipe", () => {
-    for (const { slug } of recipes) {
-      assert.ok(read(slug, "substack.md").includes(`${SITE.url}/${slug}/`));
+  test("the README lists every recipe", () => {
+    const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+    for (const { slug, title } of recipes) {
+      assert.ok(readme.includes(`[${title}](${SITE.url}/${slug}/)`), `add ${title} to README.md`);
     }
   });
 });

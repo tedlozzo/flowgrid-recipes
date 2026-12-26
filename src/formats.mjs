@@ -1,4 +1,4 @@
-// Turns one recipe into FRN, structured data, and text for Substack.
+// Turns one recipe into FRN and structured data.
 import { ingredientText } from "./recipe.mjs";
 
 const minutes = (n) => `PT${n}M`;
@@ -82,18 +82,4 @@ export function toIndexEntry(recipe, site) {
     techniques: recipe.steps.map((s) => s.action),
     tools: recipe.tools,
   };
-}
-
-/** A post to paste into Substack. The full recipe stays on the site. */
-export function toSubstack(recipe, site) {
-  return `# ${recipe.title}
-
-${recipe.description}
-
-${recipe.story}
-
-[Add the image grid.png from this folder here]
-
-Get the full recipe, with written steps: ${pageUrl(site, recipe)}
-`;
 }
