@@ -1,0 +1,16 @@
+name: I cooked a recipe
+description: Tell us how it went
+labels: [cooked]
+body:
+  - type: input
+    id: recipe
+    attributes:
+      label: Which recipe?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: How did it turn out, and what did you change?
+    validations:
+      required: true
