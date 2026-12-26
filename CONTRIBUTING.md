@@ -7,9 +7,9 @@
 ## Recipe rules
 
 1. Write in your own words. Never copy text or photos from another source.
-2. Link to what inspired the recipe in the pull request.
+2. Link to the original recipe in the pull request, and match its servings, amounts, times and steps.
 3. Give metric amounts in braces, such as `{500} g flour`, and oven temperatures in °C and °F.
-4. Say whether you have cooked it.
+4. You do not have to cook it. If you did, say so.
 
 The [notation reference](https://github.com/tedlozzo/plantuml-flowgrid/blob/main/docs/notation.md) explains
 the format. CI draws every recipe and reports mistakes.
